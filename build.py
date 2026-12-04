@@ -95,7 +95,7 @@ UI = {
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B2B Marketing from Zero to Pipeline | A bilingual mini course</title>
-<meta name="description" content="Nine short, bilingual (English and 中文) modules on how B2B marketing really works, built from Rachel Hong's own articles. Free.">
+<meta name="description" content="Nine short, bilingual (English and Chinese) modules on how B2B marketing really works, built from Rachel Hong's own articles. Free.">
 __FONTS__
 <style>
 :root{--ease:cubic-bezier(.23,1,.32,1);--ink:#0f1a2e;--navy:#0f2245;--gold:#b8944a;--paper:#fbfaf7;--soft:#f3f0ea;--muted:#5f6b82;--line:rgba(15,34,69,.14);--ok:#15803d;--ok-bg:#e8f5ec;--bad:#c2410c;--bad-bg:#fdeee6}

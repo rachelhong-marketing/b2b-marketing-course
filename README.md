@@ -1,6 +1,6 @@
 # B2B Marketing from Zero to Pipeline
 
-A free, bilingual (English and 中文) mini course on how B2B marketing really works. Nine short modules, each with the key ideas, a real-life note, a hands-on checklist, a three-question check and links to the full articles.
+A free, bilingual (English and Chinese) mini course on how B2B marketing really works. Nine short modules, each with the key ideas, a real-life note, a hands-on checklist, a three-question check and links to the full articles.
 
 Built from my own articles and 14+ years of working at tech companies. Open `site/index.html` in a browser. There is nothing to install.
 
@@ -25,7 +25,7 @@ Built from my own articles and 14+ years of working at tech companies. Open `sit
 3. **In real life**, from my own experience.
 4. **Try it live**, a short hands-on activity (most modules), and **Try it**, a checklist. Your ticks are saved in your browser.
 5. **Check yourself**, three questions with explanations.
-6. **Go deeper**, the full articles in English (in this course) and 中文 (on acceleratorsconsulting.com).
+6. **Go deeper**, the full articles in English (in this course) and Chinese (on acceleratorsconsulting.com).
 
 Use the EN / 中文 buttons to switch language. Your progress and language are remembered in your browser only. Nothing is sent anywhere.
 
@@ -50,7 +50,7 @@ site/                    the finished course (open site/index.html)
   index.html             the course page
   read/                  the English articles the course links to
   attribution/           interactive lessons for module 6
-content/modules.py       all module text, English and 中文
+content/modules.py       all module text, English and Chinese
 content/tools.py         text and answers for the hands-on activities
 content/articles/        article sources for the read/ pages
 attribution/             source for the interactive attribution lessons
