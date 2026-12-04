@@ -1045,49 +1045,51 @@ MODULES = json.loads(r'''
   "id": "run-the-team",
   "minutes": 12,
   "title": {
-   "en": "Run the team",
-   "zh": "带好团队"
+   "en": "Marketing, sales and SDRs working together",
+   "zh": "营销、销售和 SDR 怎么配合"
   },
   "why": {
-   "en": "Every B2B marketer eventually hears \"we need more pipeline, what's marketing going to do?\" The honest answer is that pipeline is never only marketing's problem. It depends on alignment with sales, a clean org structure and the right people.",
-   "zh": "每个 B2B 营销人迟早会听到领导说：“我们需要更多销售管道，营销要怎么做？”实话是，销售管道从来不只是营销一个部门的问题，它取决于和销售的对齐、清晰的组织结构，以及合适的人。"
+   "en": "Pipeline is never only marketing's problem. Marketing brings in the lead, a sales development rep (SDR) qualifies it, and sales closes it. When any handoff is unclear, leads fall through the gap and each team blames the other.",
+   "zh": "销售管道从来不只是营销一个部门的问题。营销带来线索，销售开发代表（Sales Development Rep，SDR）筛选线索，销售负责成交。只要有一个交接不清楚，线索就会掉进缝隙里，各个团队还会互相怪罪。"
   },
   "ideas": {
    "en": [
-    "Start with alignment. Before any campaign, agree with sales on what a target account is, what a marketing qualified lead (MQL) is, and what a sales qualified lead (SQL) is. Put the target account list in Salesforce.",
-    "Attribution needs two systems talking: the marketing automation platform and Salesforce.",
-    "Marketing and sales will always have friction. How it's managed depends on whether they report to a shared leader.",
-    "The sales development rep (SDR) function is the piece people underestimate. Without it, qualification falls on marketing or on reps who should be closing.",
-    "Partner choice: a contractor for a specific, well-defined need; an agency when you want a team on a retainer; a full-time hire for the best long-term value. Most growth-stage companies should test with a contractor or small agency, then hire a full-time manager once they have signal.",
-    "Startup mistakes: ads before the website is ready, no data setup, Google Ads before content, B2C thinking in B2B, and sales and marketing not agreeing on target accounts."
+    "Start with a shared goal. Marketing, SDRs and sales work best when they are measured on the same thing: how pipeline moves from stage to stage, not on who generated more leads or who closed more.",
+    "Write down the definitions. What is a marketing qualified lead (MQL), a sales accepted lead (SAL) and a sales qualified lead (SQL)? Who decides? Every company defines them differently, so agree yours before any campaign, along with the target account list in Salesforce.",
+    "The SDR sits in the middle. They follow up on MQLs, qualify the person, book meetings for sales, and convert the Lead, creating the Opportunity in the same step.",
+    "Agree the handoff rules in writing: who follows up, how fast, what status the lead gets, and what happens if nobody acts.",
+    "Close the loop. Sales and SDRs tell marketing which leads were good and which were poor, and why. Marketing uses that to change who it targets. A short monthly lead-quality review does more than any new tool.",
+    "Track pipeline progression together, in the same reports. Marketing operations and sales operations keep the marketing CRM and the sales CRM in sync, so everyone reads the same numbers.",
+    "Some friction between marketing and sales is normal. How it gets managed depends on whether they share a leader, shared metrics and a regular meeting."
    ],
    "zh": [
-    "先对齐。在做任何活动之前，和销售约定：什么是目标账户、什么是营销合格线索（Marketing Qualified Lead，MQL）、什么是销售合格线索（Sales Qualified Lead，SQL），并把目标账户名单放进 Salesforce。",
-    "归因需要两个系统打通：营销自动化平台和 Salesforce。",
-    "营销和销售之间总会有摩擦。怎么处理，很大程度取决于他们是不是向同一位领导汇报。",
-    "销售开发代表（Sales Development Rep，SDR）这个职能最容易被低估。没有它，筛选线索的活儿就会落到营销，或本该专心成交的销售身上。",
-    "怎么选合作伙伴：需求具体明确选 contractor；想要一个团队按月服务选 agency；长期价值最高的是全职员工。大多数成长期公司应该先用 contractor 或小 agency 试渠道，有了信号再招全职经理。",
-    "初创公司常见错误：网站没准备好就投广告、没搭数据后台、没内容就买 Google Ads、用 B2C 思维做 B2B、销售和营销没有就目标账户达成一致。"
+    "先有共同目标。营销、SDR 和销售如果衡量的是同一件事，也就是销售管道怎么一个阶段一个阶段往前走，而不是谁带来的线索多、谁成交得多，配合起来最顺。",
+    "把定义写下来。什么是营销合格线索（Marketing Qualified Lead，MQL）、销售接受线索（Sales Accepted Lead，SAL）和销售合格线索（Sales Qualified Lead，SQL）？由谁来判断？每家公司的定义都不一样，所以在做任何活动之前就要约定好，同时把目标账户名单放进 Salesforce。",
+    "SDR 站在营销和销售中间：跟进 MQL、判断这个人是否合格、帮销售约会议，并负责转化 Lead，在同一步里创建 Opportunity。",
+    "把交接规则写下来：谁来跟进、多快跟进、线索给什么状态，以及没人跟进时怎么办。",
+    "形成反馈闭环。销售和 SDR 告诉营销哪些线索好、哪些差，以及原因，营销据此调整要触达的人群。每月做一次简短的线索质量复盘，比换任何工具都有用。",
+    "一起追踪销售管道的推进，看同一份报表。营销运营和销售运营负责让营销 CRM 和销售 CRM 保持同步，大家看到的才是同一组数字。",
+    "营销和销售之间有些摩擦很正常。怎么处理，取决于他们有没有共同的领导、共同的指标和固定的例会。"
    ]
   },
   "real": {
-   "en": "The mistake I see most often is founders trying to get full-time outcomes from part-time relationships. A contractor billing 20 hours a month is not your marketing department, and an agency on a small retainer isn't going to move mountains.",
-   "zh": "我最常见的错误，是创始人想用兼职关系换来全职的成果。一个每月只做 20 小时的 contractor 不是你的营销部门，小额月费的 agency 也不可能帮你搬山。"
+   "en": "Most pipeline problems I've diagnosed start with no shared definitions. A lead that marketing calls qualified and sales calls junk is usually a definitions and handoff problem, not a people problem.",
+   "zh": "我诊断过的大多数管道问题，都是从没有共同定义开始的。营销说合格、销售说是垃圾的线索，通常是定义和交接的问题，而不是人的问题。"
   },
   "todo": {
    "en": [
-    "Meet your sales counterpart and agree the MQL and SQL definitions.",
+    "Meet your sales and SDR counterparts and agree the MQL, SAL and SQL definitions.",
     "Agree the target account list and where it lives.",
-    "Write down who reports to whom across marketing, SDRs, sales and ops.",
-    "If you're hiring help, write down the specific outcome you need.",
-    "Check your own team against the startup mistakes list."
+    "Write down the handoff rules: who follows up, how fast, and what status the lead gets.",
+    "Set up a monthly lead-quality review where sales and SDRs give marketing feedback.",
+    "Pick one pipeline report that marketing, SDRs and sales all use."
    ],
    "zh": [
-    "和你对应的销售负责人见面，约定 MQL 和 SQL 的定义。",
+    "和你对应的销售、SDR 负责人见面，约定 MQL、SAL 和 SQL 的定义。",
     "约定目标账户名单，以及它放在哪里。",
-    "写下营销、SDR、销售和运营之间的汇报关系。",
-    "如果要找外部帮手，写下你需要的具体成果。",
-    "对照初创公司常见错误清单，检查一下你们团队。"
+    "写下交接规则：谁来跟进、多快跟进、线索给什么状态。",
+    "建立每月一次的线索质量复盘，让销售和 SDR 给营销反馈。",
+    "选一份营销、SDR 和销售都在用的销售管道报表。"
    ]
   },
   "quiz": [
@@ -1098,12 +1100,12 @@ MODULES = json.loads(r'''
     },
     "o": {
      "en": [
-      "Agree with sales on target accounts, MQL and SQL",
+      "Agree with sales and SDRs on target accounts, MQL, SAL and SQL",
       "Buy ad inventory",
       "Hire an agency"
      ],
      "zh": [
-      "和销售约定目标账户、MQL 和 SQL",
+      "和销售、SDR 约定目标账户、MQL、SAL 和 SQL",
       "买广告位",
       "请一家 agency"
      ]
@@ -1116,48 +1118,48 @@ MODULES = json.loads(r'''
    },
    {
     "q": {
-     "en": "A growth-stage company wants to test channels. What's the usual advice?",
-     "zh": "成长期公司想试渠道，一般怎么建议？"
+     "en": "Marketing says a lead is qualified, but sales ignores it. What should you check first?",
+     "zh": "营销说一条线索合格，销售却不理它。应该先查什么？"
     },
     "o": {
      "en": [
-      "Hire a full-time director right away",
-      "Start with a contractor or small agency, then hire full-time once you have signal",
-      "Do nothing until product-market fit is perfect"
+      "Whether the definitions and handoff rules were agreed and written down",
+      "Replace the sales team",
+      "Send sales more leads"
      ],
      "zh": [
-      "马上招一个全职总监",
-      "先用 contractor 或小 agency，有信号后再招全职",
-      "等产品完美了再说"
-     ]
-    },
-    "a": 1,
-    "e": {
-     "en": "Test what works first, then invest in someone with real ownership.",
-     "zh": "先试出什么有效，再投资给一个真正有 ownership 的人。"
-    }
-   },
-   {
-    "q": {
-     "en": "Why do startups waste Google Ads money?",
-     "zh": "初创公司为什么会浪费 Google Ads 的钱？"
-    },
-    "o": {
-     "en": [
-      "No blog or fresh content, so ranking and ad efficiency suffer",
-      "Google Ads is always too cheap",
-      "They target too precisely"
-     ],
-     "zh": [
-      "没有博客或更新的内容，排名和广告效率都受影响",
-      "Google Ads 总是太便宜",
-      "定向太精准"
+      "定义和交接规则有没有约定并写下来",
+      "换掉销售团队",
+      "给销售更多线索"
      ]
     },
     "a": 0,
     "e": {
-     "en": "Build content first, then spend heavily on ads.",
-     "zh": "先把内容建起来，再大量投放广告。"
+     "en": "Most of the time it is a definitions and handoff problem, so fix that before blaming people.",
+     "zh": "大多数时候是定义和交接的问题，先解决这个，再谈谁的责任。"
+    }
+   },
+   {
+    "q": {
+     "en": "What does the SDR do between marketing and sales?",
+     "zh": "SDR 在营销和销售之间做什么？"
+    },
+    "o": {
+     "en": [
+      "Follow up on leads, qualify them, book meetings and convert the Lead",
+      "Run the paid ads",
+      "Maintain the Salesforce reports"
+     ],
+     "zh": [
+      "跟进线索、判断是否合格、约会议并转化 Lead",
+      "运营付费广告",
+      "维护 Salesforce 报表"
+     ]
+    },
+    "a": 0,
+    "e": {
+     "en": "Without this function, qualification falls on marketing or on sales reps who should be closing.",
+     "zh": "没有这个职能，筛选线索的活儿就会落到营销，或本该专心成交的销售身上。"
     }
    }
   ],
@@ -1168,23 +1170,18 @@ MODULES = json.loads(r'''
     "t_zh": "B2B营销人的挑战与突破（一）"
    },
    {
-    "en": "how-to-hire-marketing-talent-startup",
-    "zh": "zh-40.html",
-    "t_zh": "如何选择市场营销人才伙伴"
+    "en": "b2b-team-roles-salesforce-pipeline",
+    "zh": "b2b-team-roles-salesforce-pipeline.html",
+    "t_zh": "B2B Marketing的上下游"
    },
    {
-    "en": "startup-marketing-mistakes-1",
-    "zh": "zh-73.html",
-    "t_zh": "初创公司常犯的市场营销错误（1）"
-   },
-   {
-    "en": "startup-marketing-mistakes-2",
-    "zh": "zh-74.html",
-    "t_zh": "初创公司常犯的市场营销错误（2）"
+    "en": "salesforce-marketing-attribution",
+    "zh": "salesforce-marketing-attribution-zh.html",
+    "t_zh": "用Salesforce证明Marketing对Sales的贡献"
    }
   ],
   "tools": [
-   "run-the-team"
+   "handoff-who"
   ]
  },
  {
@@ -1246,14 +1243,14 @@ MODULES = json.loads(r'''
     "items": {
      "en": [
       "Map every channel to a funnel stage.",
-     "Label your ten best content assets TOFU, MOFU or BOFU and find the gap.",
+      "Label your ten best content assets TOFU, MOFU or BOFU and find the gap.",
       "Write one naming standard for your UTM tracking tags.",
       "Agree the target account list with sales.",
       "Set up retargeting pools."
      ],
      "zh": [
       "把每个渠道对应到漏斗阶段。",
-     "把你最好的十份内容标上 TOFU、MOFU 或 BOFU，找出缺口。",
+      "把你最好的十份内容标上 TOFU、MOFU 或 BOFU，找出缺口。",
       "给 UTM 追踪参数写一份统一的命名规范。",
       "和销售约定目标账户名单。",
       "建好 retargeting 人群池。"

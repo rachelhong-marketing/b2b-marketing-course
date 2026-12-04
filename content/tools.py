@@ -711,157 +711,6 @@ TOOLS = json.loads(r'''
    "zh": "分数线太低，销售会拿到没准备好的线索；太高，好线索又被压着。重点看分数线附近的那些线索。"
   }
  },
- "run-the-team": {
-  "kind": "chooser",
-  "title": {
-   "en": "Which marketing help do you need?",
-   "zh": "你需要哪种营销帮手？"
-  },
-  "qs": [
-   {
-    "q": {
-     "en": "Where is the company?",
-     "zh": "公司处在什么阶段？"
-    },
-    "o": {
-     "en": [
-      "Still finding positioning",
-      "Has real customers and budget"
-     ],
-     "zh": [
-      "还在摸索定位",
-      "已有真实客户和预算"
-     ]
-    }
-   },
-   {
-    "q": {
-     "en": "What do you need?",
-     "zh": "你需要什么？"
-    },
-    "o": {
-     "en": [
-      "One specific task",
-      "A team across several channels",
-      "Someone to own marketing"
-     ],
-     "zh": [
-      "一件具体的事",
-      "一个跨多个渠道的团队",
-      "一个能负责整个营销的人"
-     ]
-    }
-   },
-   {
-    "q": {
-     "en": "Can you give clear direction?",
-     "zh": "你能给出明确的方向吗？"
-    },
-    "o": {
-     "en": [
-      "Yes",
-      "Not really"
-     ],
-     "zh": [
-      "能",
-      "不太能"
-     ]
-    }
-   },
-   {
-    "q": {
-     "en": "What's the budget?",
-     "zh": "预算是多少？"
-    },
-    "o": {
-     "en": [
-      "Limited, pay as you go",
-      "A monthly retainer",
-      "Can afford a full-time hire"
-     ],
-     "zh": [
-      "有限，按需付费",
-      "每月固定服务费",
-      "可以负担全职员工"
-     ]
-    }
-   }
-  ],
-  "res": {
-   "early": {
-    "h": {
-     "en": "A contractor or small agency, scoped tightly",
-     "zh": "用范围清晰的 contractor 或小 agency"
-    },
-    "b": {
-     "en": "You're still figuring out positioning, so test what works without a long-term commitment. Once you have signal and budget, move to someone with real ownership.",
-     "zh": "你还在摸索定位，先用不绑定长期的方式试出什么有效。等有了信号和预算，再换成真正有 ownership 的人。"
-    }
-   },
-   "contractor": {
-    "h": {
-     "en": "A contractor or freelancer",
-     "zh": "Contractor / 自由职业者"
-    },
-    "b": {
-     "en": "A contractor works when the need is specific, the budget is limited and you can give clear direction. A landing page copywriter is a good example.",
-     "zh": "需求具体、预算有限、而且你能给出明确方向时，contractor 很合适，比如找一个写落地页文案的人。"
-    }
-   },
-   "nodir": {
-    "h": {
-     "en": "Be careful with a contractor, and consider an agency",
-     "zh": "用 contractor 要谨慎，可以考虑 agency"
-    },
-    "b": {
-     "en": "A contractor works best when you already know enough marketing to direct the work. Without that, a small agency brings a strategist and a team.",
-     "zh": "contractor 最适合你自己懂得足够多、能指挥工作的时候。否则，小 agency 能带来策略人员和一个团队。"
-    }
-   },
-   "agency": {
-    "h": {
-     "en": "A small agency on a retainer",
-     "zh": "按月服务费的小 agency"
-    },
-    "b": {
-     "en": "You're buying a team: strategist, account manager and specialists. Know what the retainer actually covers, since a small one won't move mountains.",
-     "zh": "你买的是一个团队：策略、客户经理和专业人员。要弄清楚月费到底覆盖什么，因为很小的服务费不可能搬山。"
-    }
-   },
-   "fulltime": {
-    "h": {
-     "en": "A full-time marketing hire",
-     "zh": "一位全职营销"
-    },
-    "b": {
-     "en": "It's the biggest up-front cost, but a skilled full-time marketer who understands your product and customers usually produces the best work over time.",
-     "zh": "这是前期成本最高的选择，但一位懂你的产品和客户的全职营销，长期来看通常做得最好。"
-    }
-   },
-   "mismatch": {
-    "h": {
-     "en": "Warning: full-time outcomes from part-time help",
-     "zh": "提醒：想用兼职换全职的成果"
-    },
-    "b": {
-     "en": "You want a team or an owner for marketing, but the budget is limited. A contractor billing 20 hours a month is not your marketing department, and a small retainer won't move mountains. Scope the outcome down, or raise the budget.",
-     "zh": "你想要一个团队或一个能负责整个营销的人，但预算有限。每月只做 20 小时的 contractor 不是你的营销部门，小额月费的 agency 也搬不了山。要么缩小要的成果，要么提高预算。"
-    }
-   }
-  },
-  "reset": {
-   "en": "Start over",
-   "zh": "重新开始"
-  },
-  "result": {
-   "en": "My suggestion",
-   "zh": "我的建议"
-  },
-  "takeaway": {
-   "en": "This is a rule of thumb from my own experience, not a formula. Check it against your actual situation.",
-   "zh": "这是我自己经验总结的经验法则，不是公式，请结合你的实际情况判断。"
-  }
- },
  "lead-journey": {
   "kind": "journey",
   "play": {
@@ -1961,6 +1810,115 @@ TOOLS = json.loads(r'''
     "e": {
      "en": "The CRM is where sales and marketing track and work the accounts together.",
      "zh": "CRM 是销售和营销一起追踪、经营这些账户的地方。"
+    }
+   }
+  ],
+  "right": {
+   "en": "Right",
+   "zh": "答对了"
+  },
+  "wrong": {
+   "en": "Not quite",
+   "zh": "不太对"
+  },
+  "score": {
+   "en": "You matched",
+   "zh": "你答对了"
+  },
+  "of": {
+   "en": "of",
+   "zh": "/"
+  },
+  "reset": {
+   "en": "Try again",
+   "zh": "重新来"
+  }
+ },
+ "handoff-who": {
+  "kind": "scenarios",
+  "title": {
+   "en": "Handoffs: who picks it up next?",
+   "zh": "交接练习：下一步该谁来接？"
+  },
+  "channels": {
+   "en": [
+    "Marketing",
+    "SDR",
+    "Sales",
+    "Marketing operations"
+   ],
+   "zh": [
+    "营销",
+    "SDR",
+    "销售",
+    "营销运营"
+   ]
+  },
+  "items": [
+   {
+    "t": {
+     "en": "A lead just hit the lead score that makes it an MQL and needs a first follow-up within hours.",
+     "zh": "一条线索刚达到 MQL 的分数线，需要在几个小时内第一次跟进。"
+    },
+    "a": [
+     1
+    ],
+    "e": {
+     "en": "Following up fast on MQLs and qualifying them is the SDR's core job.",
+     "zh": "尽快跟进 MQL 并判断是否合格，是 SDR 的核心工作。"
+    }
+   },
+   {
+    "t": {
+     "en": "A prospect has agreed to a meeting and wants a demo and a proposal.",
+     "zh": "一位潜在客户同意见面，想看演示和报价方案。"
+    },
+    "a": [
+     2
+    ],
+    "e": {
+     "en": "Once a lead is qualified and the meeting is booked, sales runs the demo and moves the Opportunity to close.",
+     "zh": "线索合格、会议约好之后，由销售做演示并推进 Opportunity 到成交。"
+    }
+   },
+   {
+    "t": {
+     "en": "Webinar leads are showing up in Salesforce with no campaign attached.",
+     "zh": "网络研讨会的线索进了 Salesforce，却没有关联任何活动。"
+    },
+    "a": [
+     3
+    ],
+    "e": {
+     "en": "Marketing operations owns the integration and the sync between the marketing CRM and the sales CRM.",
+     "zh": "营销运营负责营销 CRM 和销售 CRM 之间的集成与同步。"
+    }
+   },
+   {
+    "t": {
+     "en": "Sales says last month's leads were poor. Someone needs to change who the campaign targets.",
+     "zh": "销售说上个月的线索质量差，需要有人调整活动要触达的人群。"
+    },
+    "a": [
+     0
+    ],
+    "e": {
+     "en": "Sales and SDRs give the feedback, and marketing changes the targeting. That is the loop that improves lead quality.",
+     "zh": "销售和 SDR 给出反馈，营销来调整定向，这个闭环才能提高线索质量。"
+    }
+   },
+   {
+    "t": {
+     "en": "A lead is qualified. Someone has to press Convert and create the Opportunity so the source stays linked.",
+     "zh": "一条线索已经合格，需要有人点击 Convert 并创建 Opportunity，让来源保持关联。"
+    },
+    "a": [
+     1,
+     2
+    ],
+    "e": {
+     "en": "In my setup the SDR owned this step. Some teams let sales do it. What matters is that one person is named.",
+     "zh": "在我的做法里由 SDR 负责这一步，有的团队让销售来做。关键是明确指定一个人。"
     }
    }
   ],

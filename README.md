@@ -15,7 +15,7 @@ Built from my own articles and 14+ years of working at tech companies. Open `sit
 | 4 | How B2B marketing works | Tell the marketing CRM (Marketo, HubSpot, Pardot) from the sales CRM (Salesforce, Microsoft Dynamics), and say how a lead moves between them |
 | 5 | Tools and automation | Know what each tool category does, and set up simple lead scoring |
 | 6 | Measure and attribute | Explain Lead Source, UTMs, Campaign Members, Contact Roles and Campaign Influence in the sales CRM. Includes an interactive lesson set |
-| 7 | Run the team | Align with sales, choose the right marketing partner, and avoid common startup mistakes |
+| 7 | Marketing, sales and SDRs working together | Agree shared definitions and handoff rules, say what each team owns from lead to close, and set up a feedback loop on lead quality |
 | 8 | Your 30-day plan | Turn the modules into four weeks of steps you can print or save as a PDF |
 
 ## What's in each module
@@ -40,7 +40,7 @@ Use the EN / 中文 buttons to switch language. Your progress and language are r
 | 4 | Match six jobs to the marketing CRM, the sales CRM, or both, and a Lead versus Contact video |
 | 5 | Lead scoring simulator: change the points and the threshold and see which leads reach sales |
 | 6 | Six interactive lessons on attribution (separate page) |
-| 7 | Which marketing help do you need: contractor, agency or full-time |
+| 7 | A handoff exercise: who picks it up next, marketing, SDR, sales or marketing operations |
 | 8 | A four-week plan you can print or save as a PDF |
 
 ## Folder layout
