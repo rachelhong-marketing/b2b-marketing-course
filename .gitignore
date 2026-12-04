@@ -1,0 +1,9 @@
+gated/
+site-web/
+.DS_Store
+__pycache__/
+emails/
+PUBLISHING.md
+gated_src/
+previews/
+content/articles/_en_retail-media-*.json

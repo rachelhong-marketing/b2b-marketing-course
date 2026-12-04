@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn B2B Attribution in Salesforce | Interactive mini course</title>
+<meta name="description" content="Six short interactive lessons on how Salesforce connects marketing campaigns to closed deals: Lead Source, UTMs, Campaign Members, Contact Roles and Campaign Influence. English and 中文. All data is made up.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ease:cubic-bezier(.23,1,.32,1);--ink:#0f1a2e;--navy:#0f2245;--gold:#b8944a;--paper:#fbfaf7;--soft:#f3f0ea;--muted:#5f6b82;--line:rgba(15,34,69,.14);--bad:#c2410c;--bad-bg:#fdeee6;--ok:#15803d;--ok-bg:#e8f5ec;--blue:#2f5fd0}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Outfit',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;-webkit-text-size-adjust:100%}
+.zh body,html[lang=zh] body{font-family:'Outfit','PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,'Songti SC',serif;font-weight:400;color:var(--navy);letter-spacing:-.01em;line-height:1.15}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+html[lang=zh] .label{letter-spacing:.1em}
+header.bar{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:56px}
+.brand{font-family:'Fraunces',serif;color:var(--navy);text-decoration:none;font-size:1.05rem;white-space:nowrap}
+.bar nav{display:flex;gap:.3rem;align-items:center}
+.bar nav a{font-size:.78rem;color:var(--muted);text-decoration:none;padding:.2rem .5rem;border-radius:4px;transition:color 160ms var(--ease)}
+.bar nav a:hover{color:var(--navy)}
+.lang{display:flex;border:1px solid var(--navy);margin-left:.6rem}
+.lang button{font:inherit;font-size:.78rem;padding:.2rem .7rem;border:0;background:transparent;color:var(--navy);cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.lang button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+.hero{padding:4.5rem 0 3rem}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:300;margin:.8rem 0 1rem;max-width:14em}
+.hero p{color:var(--muted);max-width:620px;font-size:1.05rem}
+.hero .tag{display:inline-block;margin-top:1.4rem;font-size:.82rem;border:1px solid var(--line);padding:.2rem .8rem;color:var(--muted)}
+section.lesson{padding:3.5rem 0;border-top:1px solid var(--line)}
+.lesson h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:.5rem 0 .8rem}
+.lesson p.intro{color:#25314a;max-width:640px;margin-bottom:1.6rem}
+.card{background:#fff;border:1px solid var(--line);padding:1.4rem}
+.takeaway{margin-top:1.4rem;padding:.9rem 1.1rem;border-left:3px solid var(--gold);background:var(--soft);font-size:.96rem;max-width:660px}
+button.btn,.opt{font:inherit;cursor:pointer;transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 160ms var(--ease)}
+button.btn{border:1px solid var(--navy);background:var(--navy);color:var(--paper);padding:.55rem 1.2rem;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+html[lang=zh] button.btn{letter-spacing:.05em}
+button.btn:active,.opt:active{transform:scale(.97)}
+button.btn.ghost{background:transparent;color:var(--navy)}
+@media (hover:hover) and (pointer:fine){button.btn:hover{background:var(--gold);border-color:var(--gold)}button.btn.ghost:hover{background:transparent;color:var(--gold)}.opt:hover{border-color:var(--navy)}}
+.opt{border:1px solid var(--line);background:#fff;padding:.6rem .9rem;text-align:left;color:var(--ink);width:100%}
+.opt[aria-pressed=true],.opt.on{border-color:var(--navy);background:var(--navy);color:var(--paper)}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;align-items:stretch}
+.link{position:relative;padding:.9rem .6rem;border:1.5px solid var(--navy);background:#fff;text-align:center;font-size:.86rem;cursor:pointer;font-family:inherit;color:var(--ink);transition:background-color 160ms var(--ease),border-color 160ms var(--ease),transform 160ms var(--ease)}
+.link:active{transform:scale(.97)}
+.link b{display:block;font-weight:600;color:var(--navy);margin-bottom:.15rem}
+.link small{color:var(--muted);font-size:.74rem;line-height:1.3;display:block}
+.link:not(:last-child)::after{content:"→";position:absolute;right:-.6rem;top:50%;transform:translate(50%,-50%);color:var(--gold);font-size:1.1rem;background:var(--paper);z-index:1;line-height:1}
+.link.broken{border-color:var(--bad);background:var(--bad-bg);border-style:dashed}
+.link.broken b{color:var(--bad);text-decoration:line-through}
+.verdict{margin-top:1.2rem;padding:1rem 1.1rem;border:1px solid var(--line);font-size:.97rem;max-width:660px}
+.verdict.ok{background:var(--ok-bg);border-color:var(--ok)}.verdict.bad{background:var(--bad-bg);border-color:var(--bad)}
+.verdict strong{display:block;margin-bottom:.2rem}
+/* two column tools */
+.tool{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.seg{display:grid;gap:.5rem}
+table.rec{width:100%;border-collapse:collapse;font-size:.92rem}
+table.rec td,table.rec th{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rec th{font-weight:600;color:var(--navy);width:46%}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.person{border:1px solid var(--line);background:#fff;padding:.9rem}
+.person h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.1rem;color:var(--navy)}
+.person p{font-size:.84rem;color:var(--muted);margin:.2rem 0 .6rem}
+.person label{display:flex;gap:.5rem;align-items:center;font-size:.86rem;cursor:pointer}
+.person.has{border-color:var(--ok);background:var(--ok-bg)}
+.report{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--navy);background:#fff}
+.report h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;font-family:'Outfit',sans-serif;font-weight:600}
+/* utm */
+.field{display:grid;gap:.25rem;margin-bottom:.8rem}.field span{font-size:.8rem;color:var(--muted)}
+input[type=text]{font:inherit;padding:.5rem .6rem;border:1px solid var(--line);background:#fff;width:100%}
+input[type=text]::placeholder{color:#a3abbd}
+input[type=text]:focus{outline:2px solid var(--gold);outline-offset:1px}
+.url{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;word-break:break-all;background:var(--soft);padding:.6rem .7rem;margin:.6rem 0}
+.msg{font-size:.88rem;margin:.2rem 0}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+/* models */
+.touches{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0}
+.touch{border:1px solid var(--line);background:#fff;padding:.7rem .5rem;text-align:center;font-size:.82rem}.touch b{display:block;color:var(--navy)}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;align-items:end;height:150px;margin-top:.6rem}
+.barcol{display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center;font-size:.8rem}
+.bar-fill{width:70%;background:var(--navy);transition:height 300ms var(--ease);min-height:2px}
+.barcol .pct{margin-bottom:.2rem;font-weight:600;color:var(--navy)}
+.modes{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}.modes .opt{width:auto}
+.sliders{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:.8rem}.sliders input{width:100%;accent-color:var(--navy)}
+/* audit */
+.audit{display:grid;gap:.5rem}
+.arow{display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center;border:1px solid var(--line);background:#fff;padding:.7rem .9rem;font-size:.9rem}
+.arow code{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--muted);display:block}
+.arow.flag{border-color:var(--navy);background:#eef2fb}.arow.right{border-color:var(--ok);background:var(--ok-bg)}.arow.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.arow button{font:inherit;font-size:.78rem;padding:.3rem .8rem;border:1px solid var(--navy);background:transparent;cursor:pointer;color:var(--navy)}
+.arow.flag button{background:var(--navy);color:var(--paper)}
+.why{grid-column:1/-1;font-size:.84rem;color:#25314a}
+/* quiz */
+.q{margin-bottom:1.6rem}.q h3{font-size:1.1rem;margin-bottom:.6rem}.q .opts{display:grid;gap:.4rem;max-width:660px}
+.q .opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ink)}.q .opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--ink)}
+.q .explain{margin-top:.5rem;font-size:.9rem;color:#25314a;max-width:660px}
+.score{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--navy)}
+footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+@media (max-width:760px){.chain{grid-template-columns:1fr}.link:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-.7rem;transform:translate(-50%,50%)}.tool{grid-template-columns:1fr}.people{grid-template-columns:1fr}.bar nav a.n{display:none}.touches,.bars,.sliders{grid-template-columns:repeat(2,1fr)}.bars{height:auto;grid-auto-rows:120px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="../index.html#m-measure-and-attribute" id="brand"></a>
+<nav><span id="nav"></span><div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-zh" aria-pressed="false">中文</button></div></nav></div></header>
+<main id="app"></main>
+<script>
+"use strict";
+/* ---------- text (English and 中文). Everything here is made up for teaching. ---------- */
+const I = {
+en: {
+ brand:"B2B Attribution, interactive", n1:"The chain", n2:"Lead vs. Contact", n3:"Contact Roles", n4:"UTMs", n5:"Models", n6:"Audit", n7:"Quiz",
+ eyebrow:"Interactive mini course", title:"How Salesforce connects a campaign to a closed deal.",
+ lead:"Six short lessons. Click things, break things, and see what your marketing reports lose when one link in the chain is missing. About 20 minutes.",
+ tag:"Based on Salesforce CRM. All names, numbers and deals here are made up.",
+ l1:"Lesson 1", h1:"The chain from campaign to pipeline", p1:"Credit for a deal only reaches a campaign if every link below exists. Click a link to break it, and see what happens to the report.",
+ c1:["Lead","Campaign Member","Contact","Contact Role","Influence report"], c1s:["with Lead Source and UTMs","links the person to the campaign","the Lead, converted","on the Opportunity","sourced + influenced pipeline"],
+ lose:["Without the Lead record, the source and UTMs are gone. You can't tell which ad or channel the person came from.","Without a Campaign Member, Salesforce can't tell the person ever touched your campaign.","If the person was never converted properly, they aren't tied to an Account, and nothing links them to a deal.","Without a Contact Role, the Contact isn't linked to the Opportunity. The campaign touch exists, but it can't reach the deal.","Without the report set up, the data exists but nobody can show leadership the answer."],
+ vOk:"The chain is complete.", vOkT:"Every campaign a buyer touched can be traced to the deal. Marketing can report sourced and influenced pipeline.",
+ vBad:"The chain is broken.", vBadT:"Credit stops at the broken link. The deal may still close, but marketing can't show it helped.", reset:"Reset",
+ t1:"Takeaway: attribution isn't one setting. It's a chain of records, and it only works if every link is there.",
+ l2:"Lesson 2", h2:"Lead or Contact? The upload mistake", p2:"A new prospect from a website form or an event list can enter Salesforce two ways. Try both.",
+ m2a:"Uploaded as a Contact", m2b:"Lead first, then Convert",
+ f2:["Lead record exists","Lead Source kept","UTM and campaign kept","Linked to an Account","Attribution traceable"],
+ t2:"Takeaway: every new prospect enters as a Lead and keeps its UTMs and campaign. An SDR converts it once it's qualified. Convert is what keeps the links.",
+ l3:"Lesson 3", h3:"Contact Roles: who is on the deal", p3:"Deal: ABC Corp, $120,000 (made up). Three people touched your marketing. Give them a Contact Role and watch what the Campaign Influence report can see.",
+ pp:[["May","Procurement","downloaded a whitepaper"],["Joe","Technical lead","attended your event"],["Lisa","VP, signs the deal","clicked a Google ad"]], role:"Contact Role assigned on the Opportunity",
+ rep:"Campaign Influence report", repNone:"0 touchpoints traced. The deal looks like it came from nowhere.", repSome:"touchpoints traced to this deal. Even split:", of:"of",
+ t3:"Takeaway: the Contact Role is the bridge between a person and a deal. Sales has to add it, and most don't unless the process makes them.",
+ l4:"Lesson 4", h4:"UTMs: tag the link, and the source follows the lead", p4:"Build a tagged link. The checker tests it against simple naming rules, then shows where the values land in Salesforce.",
+ f4:["utm_source (the platform)","utm_medium (the type)","utm_campaign (year-program-asset)"], ph:["linkedin","paid-social","2026-q3-clean-data-guide"],
+ chk:{lower:"Lowercase only. Capital letters split one source into several.",space:"No spaces. Use hyphens.",okSource:"Source is on the approved list.",badSource:"Source isn't on the approved list (linkedin, google, meta, bing, zoominfo). A typo makes a new source nobody reports on.",okMed:"Medium matches the source.",badMed:"That medium doesn't match this source. For example, linkedin goes with paid-social, not paid-search.",empty:"Fill in all three fields."},
+ land:"Where it lands in Salesforce", landRows:[["UTM Source","utm_source"],["UTM Medium","utm_medium"],["Campaign name","utm_campaign"]], t4:"Takeaway: a hidden field on the form copies the UTMs into the Lead. Standard names mean the report can add them up.",
+ l5:"Lesson 5", h5:"Attribution models: who gets the credit?", p5:"Deal: $100,000 (made up). The buyer touched four campaigns over six months. Choose how credit is shared.",
+ touches:["LinkedIn ad","Webinar","Email","Demo"], touchSub:["1st touch","2nd","3rd","last touch"], modes:["First touch","Last touch","Even split","Custom"],
+ t5:"Takeaway: no model is the truth. Last touch is the default in Campaign Influence 1.0. With a long sales cycle, an even split or a custom model usually reflects what happened better.",
+ l6:"Lesson 6", h6:"Find the data problems", p6:"Six sample records. Flag the ones with a problem, then check your answers.", flag:"Flag", flagged:"Flagged", check:"Check my answers",
+ recs:[
+  ["Lead L-101","Lead Source: (blank)",true,"Blank Lead Source. Every report that groups by source loses this lead."],
+  ["Opportunity O-220","Amount $80,000 · Contact Roles: none",true,"No Contact Role, so no campaign can be linked to this deal."],
+  ["Contact C-310","Created directly, no Lead record, no UTMs",true,"Uploaded as a Contact. The source chain was never created."],
+  ["Lead L-102","Lead Source: Paid Social · UTM Source: linkedin · Campaign: Q3 Guide",false,"This one is fine. Source, UTM and campaign are all there."],
+  ["Lead L-103","UTM Source: LinkedIn (capital L) · Medium: paid social",true,"Inconsistent naming. 'LinkedIn' and 'linkedin' will be counted as two sources."],
+  ["Event attendee E-77","Met at the trade show. Not added to the event Campaign",true,"Missing Campaign Member. The event can't get credit for this person."]],
+ sc:"You found", scOf:"of 6 problem records, with", scFalse:"wrong flag(s).", t6:"Takeaway: a monthly five-minute audit for blank sources, deals without Contact Roles and attendees not in a Campaign keeps the chain healthy.",
+ l7:"Quiz", h7:"Check what stuck",
+ quiz:[
+  {q:"A salesperson uploads a prospect straight into Contacts. What is lost?",o:["Nothing, Contacts and Leads are the same","The Lead Source, UTMs and campaign link","Only the phone number"],a:1,e:"A Contact created directly has no Lead history, so the source and campaign never connect."},
+  {q:"Which record links a person to a specific deal?",o:["Campaign Member","Lead Source","Contact Role"],a:2,e:"A Contact Role on the Opportunity ties the person to that deal. The Campaign Member ties them to the campaign."},
+  {q:"A deal had four touches and you use Even split. How much credit does each get?",o:["100% to the first","25% each","100% to the last"],a:1,e:"Even split divides credit equally across every campaign that touched the deal."},
+  {q:"What does a hidden form field do?",o:["Hides the form from visitors","Copies UTM values into Salesforce without the visitor seeing it","Blocks spam"],a:1,e:"It reads the UTMs from the page address and passes them to custom Lead fields."},
+  {q:"What is the best way to get sales to add Contact Roles?",o:["Marketing, asking nicely","A rule in Salesforce, such as a required field at the proposal stage","Skip it and guess"],a:1,e:"A rule in Salesforce (for example, a proposal-stage deal needs a Contact Role) beats reminders from marketing."}],
+ qs:"Score", footer:"Made up for teaching. Based on my B2B marketing experience. MIT license."
+},
+zh: {
+ brand:"B2B 归因互动课", n1:"归因链条", n2:"Lead 还是 Contact", n3:"Contact Role", n4:"UTM", n5:"归因模型", n6:"数据体检", n7:"小测验",
+ eyebrow:"互动迷你课", title:"Salesforce 是怎么把一场营销活动和一笔成交连起来的。",
+ lead:"六个短课时。点一点、弄断一环，看看链条上少了一环，营销报表会丢掉什么。大约 20 分钟。",
+ tag:"基于 Salesforce CRM。这里所有的名字、数字和订单都是虚构的。",
+ l1:"第 1 课", h1:"从营销活动到销售管道的链条", p1:"只有下面每一环都在，成交的功劳才能算回营销活动。点击任意一环把它弄断，看看报表会怎样。",
+ c1:["Lead","Campaign Member","Contact","Contact Role","影响力报表"], c1s:["带 Lead Source 和 UTM","把人和活动连起来","转化后的 Lead","挂在 Opportunity 上","来源 + 影响的销售管道"],
+ lose:["没有 Lead 记录，来源和 UTM 就丢了，你分不清这个人从哪个广告、哪个渠道来的。","没有 Campaign Member，Salesforce 不知道这个人接触过你的活动。","如果没有正确转化，这个人就没有归到某个 Account，也没有东西能把他和订单连起来。","没有 Contact Role，这个 Contact 就没有关联到 Opportunity。活动接触是有的，但碰不到那笔订单。","没有搭好报表，数据虽然在，但没人能把答案拿给领导看。"],
+ vOk:"链条完整。", vOkT:"买家接触过的每一场活动，都能追溯到这笔订单。营销可以汇报来源和影响的销售管道。",
+ vBad:"链条断了。", vBadT:"功劳在断开的那一环就停住了。订单也许照样成交，但营销没办法证明自己帮上了忙。", reset:"重置",
+ t1:"重点：归因不是一个开关，而是一串记录组成的链条，每一环都在才有用。",
+ l2:"第 2 课", h2:"Lead 还是 Contact？最常见的上传错误", p2:"网站表单或活动名单里的新潜在客户，有两种方式进 Salesforce。两种都试试。",
+ m2a:"直接以 Contact 上传", m2b:"先建 Lead，再 Convert",
+ f2:["有 Lead 记录","保留 Lead Source","保留 UTM 和活动","关联到 Account","归因可追溯"],
+ t2:"重点：所有新的潜在客户都先以 Lead 进入，并保留 UTM 和所属活动。等 SDR 确认合格后再 Convert。Convert 这一步才能把关联保留下来。",
+ l3:"第 3 课", h3:"Contact Role：谁在这笔订单里", p3:"订单：ABC Corp，120,000 美元（虚构）。三个人接触过你的营销。给他们加上 Contact Role，看看 Campaign Influence 报表能看到什么。",
+ pp:[["May","采购负责人","下载了白皮书"],["Joe","技术负责人","参加了你们的活动"],["Lisa","签字的 VP","点了 Google 广告"]], role:"已在 Opportunity 上设置 Contact Role",
+ rep:"Campaign Influence 报表", repNone:"追溯到 0 个触点。这笔订单看起来像是凭空来的。", repSome:"个触点能追溯到这笔订单。平均分配：", of:"/",
+ t3:"重点：Contact Role 是连接“人”和“订单”的桥。需要销售去加，而大多数销售除非流程要求，否则不会加。",
+ l4:"第 4 课", h4:"UTM：给链接打标签，来源就跟着 Lead 走", p4:"生成一个带标签的链接。检查器会按简单的命名规则检查，再告诉你这些值在 Salesforce 里落在哪里。",
+ f4:["utm_source（平台）","utm_medium（类型）","utm_campaign（年份-项目-素材）"], ph:["linkedin","paid-social","2026-q3-clean-data-guide"],
+ chk:{lower:"只用小写。大写会把同一个来源拆成好几个。",space:"不要有空格，用连字符。",okSource:"来源在批准名单里。",badSource:"来源不在批准名单里（linkedin、google、meta、bing、zoominfo）。拼错就会多出一个没人看的来源。",okMed:"类型和来源匹配。",badMed:"这个类型和来源不匹配。例如 linkedin 对应 paid-social，而不是 paid-search。",empty:"请把三项都填上。"},
+ land:"它在 Salesforce 里落在哪里", landRows:[["UTM Source","utm_source"],["UTM Medium","utm_medium"],["Campaign 名称","utm_campaign"]], t4:"重点：表单里的隐藏字段会把 UTM 复制到 Lead 上。命名统一，报表才能汇总。",
+ l5:"第 5 课", h5:"归因模型：功劳怎么分？", p5:"订单：100,000 美元（虚构）。买家在六个月里接触了四个活动。选一种分配功劳的方式。",
+ touches:["LinkedIn 广告","网络研讨会","邮件","产品演示"], touchSub:["第 1 次接触","第 2 次","第 3 次","最后一次"], modes:["首次接触","末次接触","平均分配","自定义"],
+ t5:"重点：没有哪个模型是“真相”。末次接触是 Campaign Influence 1.0 的默认方式。销售周期长时，平均分配或自定义模型通常更接近实际情况。",
+ l6:"第 6 课", h6:"找出数据问题", p6:"六条示例记录。把有问题的标出来，然后核对答案。", flag:"标记", flagged:"已标记", check:"核对答案",
+ recs:[
+  ["Lead L-101","Lead Source：（空）",true,"Lead Source 是空的。所有按来源分组的报表都会漏掉这个 Lead。"],
+  ["Opportunity O-220","金额 80,000 美元 · Contact Role：无",true,"没有 Contact Role，所以没有任何活动能关联到这笔订单。"],
+  ["Contact C-310","直接创建，没有 Lead 记录，没有 UTM",true,"直接以 Contact 上传，来源链条从来没建立。"],
+  ["Lead L-102","Lead Source：Paid Social · UTM Source：linkedin · Campaign：Q3 Guide",false,"这条没问题。来源、UTM 和活动都有。"],
+  ["Lead L-103","UTM Source：LinkedIn（大写 L）· Medium：paid social",true,"命名不统一。“LinkedIn”和“linkedin”会被算成两个来源。"],
+  ["活动参会者 E-77","在展会上见过，没有加入这场活动的 Campaign",true,"缺少 Campaign Member，这场活动拿不到这个人的功劳。"]],
+ sc:"你找出了", scOf:"/ 6 条有问题的记录，标错了", scFalse:"条。", t6:"重点：每个月花五分钟检查一次：Lead Source 为空、没有 Contact Role 的订单、没加入活动的参会者，链条才会保持健康。",
+ l7:"小测验", h7:"看看记住了多少",
+ quiz:[
+  {q:"销售把潜在客户直接上传成 Contact，会丢掉什么？",o:["什么都不丢，Contact 和 Lead 一样","Lead Source、UTM 和活动关联","只丢电话号码"],a:1,e:"直接创建的 Contact 没有 Lead 的历史，来源和活动就连不上。"},
+  {q:"哪一个记录把“人”和“某一笔订单”连起来？",o:["Campaign Member","Lead Source","Contact Role"],a:2,e:"Opportunity 上的 Contact Role 把人和这笔订单连起来；Campaign Member 把人和活动连起来。"},
+  {q:"一笔订单有四次接触，用“平均分配”，每次得到多少功劳？",o:["第一次 100%","每次 25%","最后一次 100%"],a:1,e:"平均分配把功劳平均分给每一个接触过这笔订单的活动。"},
+  {q:"表单里的隐藏字段是做什么的？",o:["把表单对访客隐藏","在访客看不到的情况下，把 UTM 值复制进 Salesforce","拦截垃圾信息"],a:1,e:"它从网页地址里读出 UTM，再传给 Lead 上的自定义字段。"},
+  {q:"怎样最有效地让销售去加 Contact Role？",o:["营销好好拜托","在 Salesforce 里设规则，比如提案阶段设为必填","跳过，靠猜"],a:1,e:"Salesforce 里的规则（比如提案阶段的订单必须有 Contact Role）比营销的催促有效得多。"}],
+ qs:"得分", footer:"仅用于教学，内容为虚构。基于我的 B2B 营销经验。MIT 许可。"
+}};
+
+/* ---------- state ---------- */
+let lang = (function(){try{return localStorage.getItem("lang")}catch(e){return null}})() || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en");
+const S = {broken:[false,false,false,false,false], mode2:1, roles:[false,false,false], utm:["","",""], model:2, w:[25,25,25,25], flags:[false,false,false,false,false,false], checked:false, ans:[null,null,null,null,null]};
+const t = k => I[lang][k];
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+
+/* ---------- lessons ---------- */
+function L1(){
+  const broken = S.broken.some(Boolean), firstBad = S.broken.indexOf(true);
+  return `<p class="intro">${t("p1")}</p>
+  <div class="chain" role="group">${t("c1").map((n,i)=>`<button class="link ${S.broken[i]?"broken":""}" data-link="${i}" aria-pressed="${S.broken[i]}"><b>${esc(n)}</b><small>${esc(t("c1s")[i])}</small></button>`).join("")}</div>
+  <div class="verdict ${broken?"bad":"ok"}" aria-live="polite"><strong>${broken?t("vBad"):t("vOk")}</strong>${broken?esc(t("lose")[firstBad]):t("vOkT")}</div>
+  <p style="margin-top:.8rem"><button class="btn ghost" data-reset1>${t("reset")}</button></p>
+  <div class="takeaway">${t("t1")}</div>`;
+}
+function L2(){
+  const asContact = S.mode2===0;
+  const rows = t("f2").map((f,i)=>{const ok = asContact ? false : true; return `<tr><th>${esc(f)}</th><td class="${ok?"yes":"no"}">${ok?"✓":"✕"}</td></tr>`}).join("");
+  return `<p class="intro">${t("p2")}</p>
+  <div class="tool"><div class="seg"><button class="opt" data-m2="0" aria-pressed="${asContact}">${t("m2a")}</button><button class="opt" data-m2="1" aria-pressed="${!asContact}">${t("m2b")}</button></div>
+  <div class="card"><table class="rec">${rows}</table></div></div><div class="takeaway">${t("t2")}</div>`;
+}
+function L3(){
+  const n = S.roles.filter(Boolean).length, deal = 120000;
+  const people = t("pp").map((p,i)=>`<div class="person ${S.roles[i]?"has":""}"><h4>${esc(p[0])}</h4><p>${esc(p[1])} · ${esc(p[2])}</p><label><input type="checkbox" data-role="${i}" ${S.roles[i]?"checked":""}> ${t("role")}</label></div>`).join("");
+  const report = n===0 ? t("repNone") : `<strong>${n} ${t("of")} 3</strong> ${t("repSome")} ${t("pp").map((p,i)=>S.roles[i]?`${esc(p[0])} ${money(deal/n)}`:"").filter(Boolean).join(" · ")}`;
+  return `<p class="intro">${t("p3")}</p><div class="people">${people}</div><div class="report"><h4>${t("rep")}</h4>${report}</div><div class="takeaway">${t("t3")}</div>`;
+}
+const SOURCES = {linkedin:["paid-social"],meta:["paid-social"],google:["paid-search","display"],bing:["paid-search"],zoominfo:["display"]};
+function L4(){
+  const [s,m,c] = S.utm, c_ = t("chk");
+  let msgs = [];
+  if(!s||!m||!c) msgs.push(["bad",c_.empty]);
+  else{
+    if(/[A-Z]/.test(s+m+c)) msgs.push(["bad",c_.lower]); else msgs.push(["ok",c_.lower]);
+    if(/\s/.test(s+m+c)) msgs.push(["bad",c_.space]); else msgs.push(["ok",c_.space]);
+    const key = s.toLowerCase().trim();
+    if(!(key in SOURCES)) msgs.push(["bad",c_.badSource]); else { msgs.push(["ok",c_.okSource]); msgs.push(SOURCES[key].includes(m.toLowerCase().trim())?["ok",c_.okMed]:["bad",c_.badMed]); }
+  }
+  const url = `https://example.com/guide?utm_source=${encodeURIComponent(s)}&utm_medium=${encodeURIComponent(m)}&utm_campaign=${encodeURIComponent(c)}`;
+  const fields = t("f4").map((f,i)=>`<label class="field"><span>${esc(f)}</span><input type="text" data-utm="${i}" value="${esc(S.utm[i])}" placeholder="${esc(t("ph")[i])}" autocomplete="off" spellcheck="false"></label>`).join("");
+  const land = t("landRows").map((r,i)=>`<tr><th>${esc(r[0])}</th><td>${esc(S.utm[i])||"—"}</td></tr>`).join("");
+  return `<p class="intro">${t("p4")}</p><div class="tool"><div>${fields}<div class="url">${esc(url)}</div></div>
+  <div><div aria-live="polite">${msgs.map(([k,x])=>`<p class="msg ${k}">${k==="ok"?"✓":"✕"} ${esc(x)}</p>`).join("")}</div>
+  <div class="card" style="margin-top:.8rem"><div class="label" style="margin-bottom:.4rem">${t("land")}</div><table class="rec">${land}</table></div></div></div><div class="takeaway">${t("t4")}</div>`;
+}
+function shares(){
+  const m=S.model; if(m===0) return [100,0,0,0]; if(m===1) return [0,0,0,100]; if(m===2) return [25,25,25,25];
+  const tot = S.w.reduce((a,b)=>a+b,0)||1; return S.w.map(x=>x/tot*100);
+}
+function L5(){
+  const sh = shares(), deal = 100000;
+  const touches = t("touches").map((n,i)=>`<div class="touch"><b>${esc(n)}</b>${esc(t("touchSub")[i])}</div>`).join("");
+  const bars = sh.map((p,i)=>`<div class="barcol"><div class="pct">${Math.round(p)}%<br><small style="font-weight:400;color:var(--muted)">${money(deal*p/100)}</small></div><div class="bar-fill" style="height:${p*1.0}%"></div></div>`).join("");
+  const sliders = S.model===3 ? `<div class="sliders">${t("touches").map((n,i)=>`<label style="font-size:.8rem">${esc(n)}<input type="range" min="0" max="100" value="${S.w[i]}" data-w="${i}" aria-label="${esc(n)}"></label>`).join("")}</div>` : "";
+  return `<p class="intro">${t("p5")}</p><div class="touches">${touches}</div>
+  <div class="modes" role="group">${t("modes").map((n,i)=>`<button class="opt" data-model="${i}" aria-pressed="${S.model===i}">${esc(n)}</button>`).join("")}</div>${sliders}
+  <div class="bars" aria-live="polite">${bars}</div><div class="takeaway">${t("t5")}</div>`;
+}
+function L6(){
+  const recs = t("recs");
+  const rows = recs.map((r,i)=>{
+    let cls = S.flags[i] ? "flag" : ""; let why = "";
+    if(S.checked){ const right = S.flags[i]===r[2]; cls = right ? "right" : "wrong"; why = `<div class="why">${right?"✓":"✕"} ${esc(r[3])}</div>`; }
+    return `<div class="arow ${cls}"><div><b>${esc(r[0])}</b><code>${esc(r[1])}</code></div><button data-flag="${i}" ${S.checked?"disabled":""}>${S.flags[i]?t("flagged"):t("flag")}</button>${why}</div>`;
+  }).join("");
+  let res = "";
+  if(S.checked){ const found = recs.filter((r,i)=>r[2]&&S.flags[i]).length, wrong = recs.filter((r,i)=>!r[2]&&S.flags[i]).length; res = `<p style="margin-top:1rem"><span class="score">${t("sc")} ${found} ${t("scOf")} ${wrong} ${t("scFalse")}</span></p>`; }
+  return `<p class="intro">${t("p6")}</p><div class="audit">${rows}</div><p style="margin-top:1rem"><button class="btn" data-check ${S.checked?"disabled":""}>${t("check")}</button> <button class="btn ghost" data-reset6>${t("reset")}</button></p>${res}<div class="takeaway">${t("t6")}</div>`;
+}
+function L7(){
+  const qs = t("quiz").map((q,qi)=>{
+    const a = S.ans[qi];
+    const opts = q.o.map((o,oi)=>{ let c=""; if(a!==null){ if(oi===q.a) c="right"; else if(oi===a) c="wrong"; } return `<button class="opt ${c}" data-q="${qi}" data-o="${oi}" ${a!==null?"disabled":""}>${esc(o)}</button>`}).join("");
+    return `<div class="q"><h3>${qi+1}. ${esc(q.q)}</h3><div class="opts">${opts}</div>${a!==null?`<p class="explain">${a===q.a?"✓":"✕"} ${esc(q.e)}</p>`:""}</div>`;
+  }).join("");
+  const done = S.ans.every(x=>x!==null), score = S.ans.filter((a,i)=>a===t("quiz")[i].a).length;
+  return qs + (done?`<p class="score">${t("qs")}: ${score} / 5</p><p style="margin-top:.8rem"><button class="btn ghost" data-reset7>${t("reset")}</button></p>`:"");
+}
+
+function render(){
+  document.documentElement.lang = lang === "zh" ? "zh" : "en";
+  $("#brand").textContent = t("brand");
+  $("#nav").innerHTML = ["1","2","3","4","5","6","7"].map(n=>`<a class="n" href="#l${n}">${t("n"+n)}</a>`).join("");
+  $("#b-en").setAttribute("aria-pressed", lang==="en"); $("#b-zh").setAttribute("aria-pressed", lang==="zh");
+  const lessons = [[1,L1],[2,L2],[3,L3],[4,L4],[5,L5],[6,L6],[7,L7]];
+  $("#app").innerHTML = `<div class="wrap hero" id="top"><span class="label">${t("eyebrow")}</span><h1>${t("title")}</h1><p>${t("lead")}</p><span class="tag">${t("tag")}</span></div>` +
+    lessons.map(([n,fn])=>`<section class="lesson" id="l${n}"><div class="wrap"><span class="label">${t("l"+n)}</span><h2>${t("h"+n)}</h2>${fn()}</div></section>`).join("") +
+    `<footer><div class="wrap">${t("footer")}</div></footer>`;
+}
+function keep(fn){ const ae = document.activeElement; const sel = ae && ae.dataset ? Object.assign({}, ae.dataset) : null; const y = scrollY; fn(); render(); scrollTo(0,y);
+  if(sel){ const key = Object.keys(sel)[0]; if(key){ const el = $(`[data-${key}="${sel[key]}"]`); if(el && el.tagName==="INPUT"){ el.focus(); try{ el.setSelectionRange(el.value.length, el.value.length) }catch(e){} } else if(el) el.focus({preventScroll:true}); } } }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.id==="b-en"||b.id==="b-zh"){ lang = b.id==="b-zh"?"zh":"en"; try{localStorage.setItem("lang",lang)}catch(_){} keep(()=>{}); return; }
+  if(b.dataset.link!==undefined) keep(()=>{S.broken[+b.dataset.link] = !S.broken[+b.dataset.link]});
+  else if(b.dataset.reset1!==undefined) keep(()=>{S.broken=[false,false,false,false,false]});
+  else if(b.dataset.m2!==undefined) keep(()=>{S.mode2=+b.dataset.m2});
+  else if(b.dataset.model!==undefined) keep(()=>{S.model=+b.dataset.model});
+  else if(b.dataset.flag!==undefined && !S.checked) keep(()=>{S.flags[+b.dataset.flag] = !S.flags[+b.dataset.flag]});
+  else if(b.dataset.check!==undefined) keep(()=>{S.checked=true});
+  else if(b.dataset.reset6!==undefined) keep(()=>{S.flags=[false,false,false,false,false,false];S.checked=false});
+  else if(b.dataset.q!==undefined && S.ans[+b.dataset.q]===null) keep(()=>{S.ans[+b.dataset.q]=+b.dataset.o});
+  else if(b.dataset.reset7!==undefined) keep(()=>{S.ans=[null,null,null,null,null]});
+});
+document.addEventListener("change", e => { const el = e.target; if(el.dataset.role!==undefined) keep(()=>{S.roles[+el.dataset.role]=el.checked}); });
+document.addEventListener("input", e => { const el = e.target;
+  if(el.dataset.utm!==undefined){ S.utm[+el.dataset.utm]=el.value; keep(()=>{}); }
+  else if(el.dataset.w!==undefined){ S.w[+el.dataset.w]=+el.value; keep(()=>{}); } });
+render();
+</script>
+</body>
+</html>

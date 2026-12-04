@@ -1,0 +1,55 @@
+{
+"slug": "account-based-marketing-abm-strategy-guide",
+"title": "How to Use ABM Strategy in B2B Marketing",
+"blocks": [
+[
+"p",
+"For years, a lot of B2B marketing operated like fishing with a net — run broad campaigns, pull in whoever showed up, hand the list to sales, and hope enough of them were worth calling. Account-Based Marketing is the opposite of that. Instead of starting with channels and seeing who you catch, you start with a list of specific companies you want to win, and you build your entire marketing motion around reaching the right people inside those companies."
+],
+[
+"p",
+"ABM has been around for a while, but the adtech infrastructure now available to support it — intent data platforms, sophisticated CRM integrations, LinkedIn's targeting capabilities — has made it genuinely practical at scale. Most mature B2B companies in the US have some version of ABM running. Here's how it actually works."
+],
+[
+"p",
+"The foundation is the Target Account List (TAL). Sales and marketing build this together — it's a list of companies that fit your ideal customer profile, prioritized by factors like company size, industry, intent signals, existing relationship, or strategic importance. This list needs to live in Salesforce from the start, so that every interaction with those accounts can be tracked and attributed correctly."
+],
+[
+"p",
+"Once you have your TAL, the paid media strategy is about precision, not reach. LinkedIn Ads is the most direct tool for ABM targeting — you can upload your account list and serve ads specifically to people at those companies, filtered by job title, seniority, or function. The InMail format goes even further, letting you send sponsored messages directly to decision-makers' inboxes. It's expensive, but when you're going after $100k+ deals, the cost-per-lead math works."
+],
+[
+"p",
+"The smarter move is to layer channels. LinkedIn for initial exposure to your target accounts, then Meta Ads for retargeting — when someone from a target company visits your website after seeing a LinkedIn ad, you catch them again on Instagram or Facebook where the CPM is much lower. This multi-touch approach extends your presence without proportionally increasing your budget."
+],
+[
+"p",
+"Intent data is where ABM gets sophisticated. Platforms like 6sense, Demandbase, and Terminus aggregate signals from across the web — content consumption, search behavior, third-party research activity — and surface accounts that are showing buying intent for your category, even before they've raised their hand. You can prioritize those accounts in your SDR outreach and increase your paid media spend against them at exactly the right moment in their research cycle."
+],
+[
+"p",
+"Direct mail has made a quiet comeback in ABM, particularly for high-value prospects. When you're targeting enterprise accounts where a single deal is worth hundreds of thousands of dollars, sending a thoughtful physical gift or personalized package to a specific executive can cut through digital noise in a way that email simply can't. I've seen this work well when timed around a product launch or a major event."
+],
+[
+"p",
+"Content syndication is another underused ABM channel — working with publishers or platforms that have your target audience's attention to distribute your content (a report, a whitepaper, a case study) directly to opt-in readers who match your ICP. Vendors like Selling Simplified and Intentsify specialize in this. The CPL runs around $50, and the quality of leads depends heavily on how tightly you define your audience criteria."
+],
+[
+"p",
+"The mechanics of ABM all depend on one thing: whether your CRM data is clean and your sales team is actually using it. If target accounts aren't properly tagged in Salesforce, if sales reps aren't logging activities against specific contacts and opportunities, if there's no agreed definition of what \"engaged\" looks like — the whole system breaks down. Before you invest in ABM platforms and campaigns, fix the data hygiene. It's not the exciting part, but it's what makes everything else work."
+],
+[
+"p",
+"ABM also changes the success metrics. You're not optimizing for volume of leads. You're optimizing for penetration of your target account list — how many of those companies have engaged with your content, had a meeting with sales, or progressed to an active opportunity. Deal velocity and win rate within your TAL are the numbers that matter."
+],
+[
+"p",
+"The companies that do ABM well are the ones where marketing and sales genuinely trust each other's data and coordinate their outreach — where a prospect isn't getting a cold call from sales the same week they're seeing a cold LinkedIn ad with no context. That coordination takes work. But when it comes together, ABM is the highest-ROI motion available to most B2B marketing teams."
+],
+[
+"p",
+"© Accelerator Consulting"
+]
+],
+"meta": ""
+}
