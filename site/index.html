@@ -166,7 +166,7 @@ function rPick(id,t,s){
   const rows = t.kind==="match" ? t.tasks : t.items;
   const rowsH = rows.map((k,i)=>{ const a = s.ans[i], has = a!==undefined;
     const bs = opts.map((n,oi)=>{ let c=""; if(has){ if(okAns(k,oi)) c="right"; else if(oi===a) c="wrong"; } return `<button class="opt sm ${c}" data-tool="${id}" data-act="m:${i}:${oi}" ${has?"disabled":""}>${esc(n)}</button>`}).join("");
-    return `<div class="trow"><p>${esc(Lx(k.t))}</p><div class="chipsrow">${bs}</div>${has?`<p class="expl">${okAns(k,a)?"✓ "+Lx(t.right):"✕ "+Lx(t.wrong)}. ${esc(Lx(k.e))}</p>`:""}</div>`}).join("");
+    return `<div class="trow"><p>${esc(Lx(k.t))}</p><div class="chipsrow">${bs}</div>${has?`<p class="expl">${okAns(k,a)?"✓ "+Lx(t.right):"✕ "+Lx(t.wrong)}${lang==="zh"?"。":". "}${esc(Lx(k.e))}</p>`:""}</div>`}).join("");
   const done = rows.every((k,i)=>s.ans[i]!==undefined);
   const sc = done ? `<p class="scoreline" style="margin-top:.8rem">${Lx(t.score)} ${rows.filter((k,i)=>okAns(k,s.ans[i])).length} ${Lx(t.of)} ${rows.length} · <button class="btn ghost" data-tool="${id}" data-act="reset">${Lx(t.reset)}</button></p>` : "";
   return `<p class="tt">${esc(Lx(t.title))}</p>${rowsH}${sc}`;
