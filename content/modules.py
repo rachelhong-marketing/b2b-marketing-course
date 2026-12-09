@@ -939,14 +939,14 @@ MODULES = json.loads(r'''
     "Check that your Lead Source options are standardized.",
     "Check that new prospects enter as Leads, not Contacts.",
     "Check that Opportunities at the proposal stage have Contact Roles.",
-    "Put a monthly five-minute data audit on the calendar."
+    "Put a monthly data audit on the calendar."
    ],
    "zh": [
     "打开下面的互动课，故意把链条弄断，看看会怎样。",
     "检查你们的 Lead Source 选项是否已标准化。",
     "检查新的潜在客户是不是以 Lead 而不是 Contact 进入。",
     "检查提案阶段的 Opportunity 是否都有 Contact Role。",
-    "在日历上加一个每月五分钟的数据检查。"
+    "在日历上加一个每月的数据检查。"
    ]
   },
   "quiz": [
@@ -1246,6 +1246,7 @@ MODULES = json.loads(r'''
       "Label your ten best content assets TOFU, MOFU or BOFU and find the gap.",
       "Write one naming standard for your UTM tracking tags.",
       "Agree the target account list with sales.",
+      "Create a Salesforce Campaign for every form, event, ad and asset download that captures an email.",
       "Set up retargeting pools."
      ],
      "zh": [
@@ -1253,6 +1254,7 @@ MODULES = json.loads(r'''
       "把你最好的十份内容标上 TOFU、MOFU 或 BOFU，找出缺口。",
       "给 UTM 追踪参数写一份统一的命名规范。",
       "和销售约定目标账户名单。",
+      "为每个收集邮箱的表单、活动、广告和资料下载，都建一个 Salesforce Campaign。",
       "建好 retargeting 人群池。"
      ]
     }
@@ -1266,13 +1268,13 @@ MODULES = json.loads(r'''
      "en": [
       "Write a simple lead scoring model and a hand-to-sales score.",
       "Make sure new prospects enter as Leads.",
-      "Name who owns the Convert step.",
-      "Add Contact Roles at the proposal stage."
+      "Name one person to own the Convert step (Lead to Contact, plus the Opportunity), usually an SDR or sales.",
+      "Make Contact Roles required by the proposal stage."
      ],
      "zh": [
       "写一个简单的线索打分（lead scoring）模型，并定下交给销售的分数线。",
       "确保新的潜在客户以 Lead 进入。",
-      "指定谁负责 Convert。",
+      "指定一个人负责 Convert（把 Lead 转成 Contact 并创建 Opportunity），通常是 SDR 或销售。",
       "在提案阶段要求加上 Contact Role。"
      ]
     }
@@ -1285,13 +1287,13 @@ MODULES = json.loads(r'''
     "items": {
      "en": [
       "Standardize Lead Source options.",
-      "Run the first five-minute data audit.",
+      "Run the first monthly data audit and write down each fix, the owner and the date.",
       "Run the Campaign Influence report and note what's missing.",
       "Write three things you'll change next month."
      ],
      "zh": [
       "标准化 Lead Source 选项。",
-      "做第一次五分钟的数据检查。",
+      "做第一次每月数据检查，写下每一项的修复方案、负责人和日期。",
       "跑一次 Campaign Influence 报表，记下缺了什么。",
       "写下下个月要改变的三件事。"
      ]
