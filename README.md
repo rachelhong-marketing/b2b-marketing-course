@@ -2,7 +2,7 @@
 
 A free, bilingual (English and Chinese) mini course on how B2B marketing really works. Nine short modules, each with the key ideas, a real-life note, a hands-on checklist, a three-question check and links to the full articles.
 
-Built from my own articles and 14+ years of working at tech companies. Open `site/index.html` in a browser. There is nothing to install.
+Built from my own articles and 14+ years of working in digital marketing and analytics. Open `site/index.html` in a browser. There is nothing to install.
 
 ## The modules
 
