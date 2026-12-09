@@ -85,10 +85,10 @@ def read_page(a, module_id):
 
 UI = {
  "en": dict(title="B2B Marketing from Zero to Pipeline", tag="A bilingual mini course", lead="Nine short modules on how B2B marketing really works: the software and teams behind it, the channels, the tools, the measurement and the people. Built from my own articles and 14+ years of working in digital marketing and analytics. Pick a module, try the exercise, check yourself, then go deeper.",
-  made="Examples are illustrative.", live="Try it live", watch="Watch: Lead vs. Contact in 34 seconds", getCheck="Get the free cheat sheet", gT="Free cheat sheet + monthly audit checklist", gD="A two-page PDF: the attribution chain, the rules that keep it intact, the models, and a monthly data audit you can run in Salesforce. Enter your name and email to download it.", gN="First name", gE="Email", gC="Also email me new lessons and tips. I can unsubscribe at any time.", gB="Download the PDF", gOk="Thanks! Your download is ready.", gEn="Download (English)", gZh="Download (中文)", gErr="Please enter your name and a valid email.", progress="complete", why="Why it matters", ideas="Key ideas", real="In real life", todo="Try it", quiz="Check yourself", deeper="Go deeper", enL="Read in English", zhL="阅读中文原文",
+  made="Examples are illustrative.", live="Try it live", watch="Watch: Lead vs. Contact in 34 seconds", getCheck="Get the free cheat sheet", gT="Free cheat sheet + monthly audit checklist", gD="A two-page PDF: the attribution chain, the rules that keep it intact, the models, and a monthly data audit you can run in Salesforce. Enter your name and email to download it.", gN="First name", gE="Email", gC="Also email me new lessons and tips. I can unsubscribe at any time.", gBEn="Download the English PDF", gBZh="Download the Chinese PDF", gOk="Thanks! Your download should start now. If it did not, use the links below.", gEn="English PDF", gZh="Chinese PDF", gErr="Please enter your name and a valid email.", progress="complete", why="Why it matters", ideas="Key ideas", real="In real life", todo="Try it", quiz="Check yourself", deeper="Go deeper", enL="Read in English", zhL="阅读中文原文",
   done="Mark module complete", undone="Completed ✓", min="min", score="Score", reset="Reset", openI="Open the interactive lessons", print="Print or save as PDF", plan="Your plan", start="Start", about="About", footer="Made by Rachel Hong. MIT license.", modules="Modules"),
  "zh": dict(title="B2B 营销入门课：从 0 到 1", tag="中英双语迷你课", lead="九个短模块，讲清楚 B2B 营销到底是怎么运转的：背后的软件和团队、渠道、工具、衡量和人。内容来自我自己写的文章，以及我在数字营销和数据分析领域 14 年以上的工作经验。选一个模块，做练习，测一测，再深入阅读。",
-  made="示例仅作说明。", live="现场试试", watch="看一看：34 秒讲清 Lead 和 Contact", getCheck="获取免费速查表", gT="免费速查表 + 每月数据体检清单", gD="一份两页的 PDF：归因链条、保持链条完整的规则、归因模型，以及一个可以在 Salesforce 里做的月度数据体检。填写姓名和邮箱即可下载。", gN="名字", gE="邮箱", gC="同时邮件通知我新的课程和技巧。我可以随时退订。", gB="下载 PDF", gOk="谢谢！下载已准备好。", gEn="下载（English）", gZh="下载（中文）", gErr="请填写姓名和有效的邮箱。", progress="已完成", why="为什么重要", ideas="核心要点", real="真实工作里", todo="动手试试", quiz="测一测", deeper="深入阅读", enL="Read in English", zhL="阅读中文原文",
+  made="示例仅作说明。", live="现场试试", watch="看一看：34 秒讲清 Lead 和 Contact", getCheck="获取免费速查表", gT="免费速查表 + 每月数据体检清单", gD="一份两页的 PDF：归因链条、保持链条完整的规则、归因模型，以及一个可以在 Salesforce 里做的月度数据体检。填写姓名和邮箱即可下载。", gN="名字", gE="邮箱", gC="同时邮件通知我新的课程和技巧。我可以随时退订。", gBEn="下载英文版 PDF", gBZh="下载中文版 PDF", gOk="谢谢！下载应该已经开始。如果没有，请点下面的链接。", gEn="英文版 PDF", gZh="中文版 PDF", gErr="请填写姓名和有效的邮箱。", progress="已完成", why="为什么重要", ideas="核心要点", real="真实工作里", todo="动手试试", quiz="测一测", deeper="深入阅读", enL="Read in English", zhL="阅读中文原文",
   done="标记本模块已完成", undone="已完成 ✓", min="分钟", score="得分", reset="重置", openI="打开互动课", print="打印或存为 PDF", plan="你的计划", start="开始", about="关于", footer="作者：Rachel Hong。MIT 许可。", modules="模块"),
 }
 
@@ -146,7 +146,7 @@ main{min-width:0}
 .step{display:flex;align-items:center;gap:.6rem;margin:.3rem 0;font-size:.92rem}.step b{min-width:2.4rem;text-align:center;font-size:1.05rem;color:var(--navy)}.step .opt{padding:.15rem .6rem;width:auto}
 .pass{color:var(--ok);font-weight:600}.hold{color:var(--muted)}.warnline{display:block;color:var(--bad);font-size:.8rem}
 .result{margin-top:.9rem;padding:.9rem 1rem;border-left:3px solid var(--gold);background:var(--soft)}.result h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.15rem;color:var(--navy);margin-bottom:.2rem}
-.gate{display:grid;gap:.8rem;max-width:26em;margin-top:1.2rem}.gf{display:grid;gap:.2rem;font-size:.84rem;color:var(--muted)}.gf input{font:inherit;padding:.55rem .65rem;border:1px solid var(--line);background:#fff}.gf input:focus{outline:2px solid var(--gold);outline-offset:1px}.gc{display:flex;gap:.6rem;align-items:flex-start;font-size:.86rem;color:#25314a}.gc input{margin-top:.3rem;accent-color:var(--navy)}.gerr{color:var(--bad);font-size:.86rem;min-height:1.2em}.gok{margin-top:1.2rem}
+.gbtns{display:flex;flex-wrap:wrap;gap:.6rem}.gate{display:grid;gap:.8rem;max-width:26em;margin-top:1.2rem}.gf{display:grid;gap:.2rem;font-size:.84rem;color:var(--muted)}.gf input{font:inherit;padding:.55rem .65rem;border:1px solid var(--line);background:#fff}.gf input:focus{outline:2px solid var(--gold);outline-offset:1px}.gc{display:flex;gap:.6rem;align-items:flex-start;font-size:.86rem;color:#25314a}.gc input{margin-top:.3rem;accent-color:var(--navy)}.gerr{color:var(--bad);font-size:.86rem;min-height:1.2em}.gok{margin-top:1.2rem}
 .stl{margin:.4rem 0 .6rem 1.1rem;font-size:.92rem}.stl li{margin:.25rem 0}.cmp{overflow-x:auto}.cmp th.cmpb,.cmp td.cmpb{background:var(--soft)}.cmp th[scope=row]{color:var(--gold);font-weight:600;white-space:nowrap}.tmap{margin-top:.6rem}.mrow{display:grid;grid-template-columns:7.5rem 1fr;gap:.6rem;align-items:center}.mlabel{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}html[lang=zh] .mlabel{letter-spacing:.06em}
 .mnodes{display:flex;flex-wrap:wrap;gap:.4rem}.mnode{font:inherit;font-size:.86rem;padding:.4rem .8rem;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease),opacity 160ms var(--ease),transform 160ms var(--ease)}.mnode:active{transform:scale(.97)}
 .mnode.sys{border-style:dashed;background:var(--soft)}.mnode.sel{background:var(--navy);color:var(--paper)}.mnode.link{border-color:var(--gold);background:#fbf3df}.mnode.dim{opacity:.35}
@@ -227,7 +227,7 @@ function gateHtml(){
    <label class="gf"><span>${u("gN")}</span><input type="text" name="name" required autocomplete="given-name"></label>
    <label class="gf"><span>${u("gE")}</span><input type="email" name="email" required autocomplete="email"></label>
    <label class="gc"><input type="checkbox" name="consent" value="yes"> <span>${u("gC")}</span></label>
-   <button class="btn" type="submit">${u("gB")}</button><p class="gerr" id="gerr"></p></form>
+   <div class="gbtns"><button class="btn" type="submit" name="pdf" value="en">${u("gBEn")}</button><button class="btn" type="submit" name="pdf" value="zh">${u("gBZh")}</button></div><p class="gerr" id="gerr"></p></form>
   <div class="gok" id="gok" hidden><p>${u("gOk")}</p><div class="deeper"><a href="${GATE_EN}" download><span>${u("gEn")}</span><small>PDF</small></a><a href="${GATE_ZH}" download><span>${u("gZh")}</span><small>PDF</small></a></div></div></section>`;
 }
 function render(){
@@ -382,11 +382,12 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("submit", e => {
   const f = e.target; if(f.id !== "gate") return; e.preventDefault();
-  const d = new FormData(f), email = String(d.get("email")||"").trim(), name = String(d.get("name")||"").trim();
+  const pick = (e.submitter && e.submitter.value) === "zh" ? "zh" : "en"; const d = new FormData(f); d.set("pdf", pick); const email = String(d.get("email")||"").trim(), name = String(d.get("name")||"").trim();
   if(!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $("#gerr").textContent = u("gErr"); return; }
   if(String(d.get("bot-field")||"")) return;
   fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(d).toString()}).catch(()=>{});
   ST.gate = true; save(); f.hidden = true; $("#gok").hidden = false;
+  const link = document.querySelectorAll("#gok a")[pick === "zh" ? 1 : 0]; if(link) link.click();
 });
 document.addEventListener("change", e => { const el = e.target; if(el.dataset.todo){ ST.todo[el.dataset.todo] = el.checked; save(); } });
 render();
@@ -432,7 +433,7 @@ def build():
         (OUT / "read" / f"{slug}.html").write_text(read_page(arts[slug], mid), encoding="utf-8")
     gate_en = "downloads/b2b-attribution-cheatsheet-k7m3q9-en.pdf" if WEB else ""
     gate_zh = "downloads/b2b-attribution-cheatsheet-k7m3q9-zh.pdf" if WEB else ""
-    static = ('<form name="b2b-course-checklist" netlify hidden><input type="text" name="name"><input type="email" name="email"><input type="text" name="language"><input type="text" name="consent"></form>' if WEB else "")
+    static = ('<form name="b2b-course-checklist" netlify hidden><input type="text" name="name"><input type="email" name="email"><input type="text" name="language"><input type="text" name="pdf"><input type="text" name="consent"></form>' if WEB else "")
     page = PAGE.replace("__STATICFORMS__", static).replace("__FONTS__", FONTS).replace("__UI__", json.dumps(UI, ensure_ascii=False)).replace("__MODULES__", json.dumps(mods, ensure_ascii=False)).replace("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False)).replace("__WEB__", "true" if WEB else "false")
     page = page.replace("const UI =", f"const GATE_EN = {json.dumps(gate_en)}, GATE_ZH = {json.dumps(gate_zh)};\nconst UI =", 1)
     (OUT / "index.html").write_text(page, encoding="utf-8")
