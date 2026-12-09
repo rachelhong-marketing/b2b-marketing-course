@@ -86,10 +86,10 @@ def read_page(a, module_id):
 UI = {
  "en": dict(title="B2B Marketing from Zero to Pipeline", tag="A bilingual mini course", lead="Nine short modules on how B2B marketing really works: the software and teams behind it, the channels, the tools, the measurement and the people. Built from my own articles and 14+ years of working in digital marketing and analytics. Pick a module, try the exercise, check yourself, then go deeper.",
   made="Examples are illustrative.", live="Try it live", watch="Watch: Lead vs. Contact in 34 seconds", getCheck="Get the free cheat sheet", gT="Free cheat sheet + monthly audit checklist", gD="A two-page PDF: the attribution chain, the rules that keep it intact, the models, and a monthly data audit you can run in Salesforce. Enter your name and email to download it.", gN="First name", gE="Email", gC="Also email me new lessons and tips. I can unsubscribe at any time.", gBEn="Download the English PDF", gBZh="Download the Chinese PDF", gOk="Thanks! Your download should start now. If it did not, use the links below.", gEn="English PDF", gZh="Chinese PDF", gErr="Please enter your name and a valid email.", progress="complete", why="Why it matters", ideas="Key ideas", real="In real life", todo="Try it", quiz="Check yourself", deeper="Go deeper", enL="Read in English", zhL="阅读中文原文",
-  done="Mark module complete", undone="Completed ✓", min="min", score="Score", reset="Reset", openI="Open the interactive lessons", print="Print or save as PDF", plan="Your plan", start="Start", about="About", footer="Made by Rachel Hong. MIT license.", modules="Modules"),
+  done="Mark module complete", undone="Completed ✓", min="min", score="Score", reset="Reset", openI="Open the interactive lessons", print="Print or save as PDF", plan="Your plan", start="Start", about="About", footer="Made by Rachel Hong. MIT license.", moreT="Want more?", moreD="Read the blog, browse the resources, or see how I can help.", moreBlog="Read the blog", moreRes="Browse the resources", moreHome="Visit Accelerator Consulting", modules="Modules"),
  "zh": dict(title="B2B 营销入门课：从 0 到 1", tag="中英双语迷你课", lead="九个短模块，讲清楚 B2B 营销到底是怎么运转的：背后的软件和团队、渠道、工具、衡量和人。内容来自我自己写的文章，以及我在数字营销和数据分析领域 14 年以上的工作经验。选一个模块，做练习，测一测，再深入阅读。",
   made="示例仅作说明。", live="现场试试", watch="看一看：34 秒讲清 Lead 和 Contact", getCheck="获取免费速查表", gT="免费速查表 + 每月数据体检清单", gD="一份两页的 PDF：归因链条、保持链条完整的规则、归因模型，以及一个可以在 Salesforce 里做的月度数据体检。填写姓名和邮箱即可下载。", gN="名字", gE="邮箱", gC="同时邮件通知我新的课程和技巧。我可以随时退订。", gBEn="下载英文版 PDF", gBZh="下载中文版 PDF", gOk="谢谢！下载应该已经开始。如果没有，请点下面的链接。", gEn="英文版 PDF", gZh="中文版 PDF", gErr="请填写姓名和有效的邮箱。", progress="已完成", why="为什么重要", ideas="核心要点", real="真实工作里", todo="动手试试", quiz="测一测", deeper="深入阅读", enL="Read in English", zhL="阅读中文原文",
-  done="标记本模块已完成", undone="已完成 ✓", min="分钟", score="得分", reset="重置", openI="打开互动课", print="打印或存为 PDF", plan="你的计划", start="开始", about="关于", footer="作者：Rachel Hong。MIT 许可。", modules="模块"),
+  done="标记本模块已完成", undone="已完成 ✓", min="分钟", score="得分", reset="重置", openI="打开互动课", print="打印或存为 PDF", plan="你的计划", start="开始", about="关于", footer="作者：Rachel Hong。MIT 许可。", moreT="想了解更多？", moreD="看看博客文章、浏览资源，或者了解我能怎么帮你。", moreBlog="阅读博客", moreRes="浏览资源", moreHome="访问 Accelerator Consulting", modules="模块"),
 }
 
 PAGE = r"""<!doctype html>
@@ -170,6 +170,7 @@ main{min-width:0}
 @media (max-width:860px){.jtrack{grid-template-columns:1fr;height:calc(var(--n)*3.4rem);padding-top:0}.jtrack::before{left:1.1rem;right:auto;top:1.7rem;bottom:1.7rem;width:3px;height:auto}.jst{flex-direction:row;height:3.4rem;gap:.8rem;text-align:left;justify-content:flex-start}.jl{font-size:.9rem}.jtoken{left:-.4rem;top:calc(var(--p)*100% - 1.5rem);transition:top 800ms var(--ease)}}
 .clip{width:100%;max-width:44em;display:block;border:1px solid var(--line);background:#fff}
 .week{margin-bottom:1.2rem}.week h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.2rem;color:var(--navy);margin-bottom:.2rem}
+.more{margin-bottom:1.6rem}.more h2{margin:0 0 .3rem;font-size:1.3rem}.more p{margin:0 0 .9rem;color:var(--ink)}.morelinks{display:flex;flex-wrap:wrap;gap:.6rem}.btn.alt{background:transparent;color:var(--navy)}
 footer{padding:2.5rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
 @media (max-width:860px){.slabel{min-width:0;flex:1}.layout{grid-template-columns:1fr}.side{display:none}.bar .prog{display:none}.hero{padding:3rem 22px 2rem}}
 @media print{header.bar,.side,.actions,.hero,footer,.meter{display:none!important}.layout{display:block}.module:not(.printme){display:none}.module.printme{border:0}.js-only{display:none}body{font-size:14px}}
@@ -240,7 +241,8 @@ function render(){
   if(WEB && ST.gate){ const f=$("#gate"), ok=$("#gok"); if(f&&ok){ f.hidden=true; ok.hidden=false; } }
   const n = MODULES.filter(m=>ST.done[m.id]).length;
   $("#prog").textContent = `${n} / ${MODULES.length} ${u("progress")}`; $("#meter").style.width = (n/MODULES.length*100)+"%";
-  $("#foot").textContent = u("footer");
+  const SITE = "https://acceleratorsconsulting.com/", q = "?utm_source=course&utm_medium=referral&utm_campaign=b2b-course";
+  $("#foot").innerHTML = `<div class="more"><h2>${u("moreT")}</h2><p>${u("moreD")}</p><div class="morelinks"><a class="btn" href="${SITE}${lang==="zh"?"blog-zh.html":"blog-en.html"}${q}">${u("moreBlog")}</a><a class="btn" href="${SITE}${lang==="zh"?"resources-zh.html":"resources.html"}${q}">${u("moreRes")}</a><a class="btn alt" href="${SITE}${q}">${u("moreHome")}</a></div></div><p>${u("footer")}</p>`;
   Object.keys(TOOLS).forEach(toolRender);
   observe();
 }
