@@ -914,7 +914,7 @@ MODULES = json.loads(r'''
     "Everything here applies to Salesforce CRM. Other CRMs, such as Microsoft Dynamics, use different names for the same ideas.",
     "Lead Source is where attribution starts. Standardize the options so the whole team uses the same wording.",
     "Capture UTM tracking tags in custom fields. A hidden field on the form copies them into Salesforce without the visitor seeing it.",
-    "Every campaign becomes a Salesforce Campaign. People who attend or click are added as Campaign Members.",
+    "Create a Salesforce Campaign for anything that gates content or captures an email: a form, webinar, event, ad or asset download. People who engage are added as Campaign Members.",
     "Campaign Influence 1.0 credits the last campaign that touched the lead (last touch). Customizable Campaign Influence adds first touch, even distribution and custom models.",
     "A Contact Role on the Opportunity links the person to the deal. Without it, the campaign touch can't reach the deal.",
     "Audit monthly: Opportunities with no campaign, and leads with a blank Lead Source."
@@ -923,7 +923,7 @@ MODULES = json.loads(r'''
     "这里讲的所有内容都适用于 Salesforce CRM。其他 CRM，比如 Microsoft Dynamics，对同样的概念会用不同的名字。",
     "Lead Source 是归因的起点。把选项标准化，让全团队用同样的口径。",
     "用自定义字段记录 UTM 追踪参数。表单里的隐藏字段会在访客看不到的情况下，把 UTM 复制进 Salesforce。",
-    "每个营销活动都建成一个 Salesforce Campaign。参加或点击的人加进去，成为 Campaign Member。",
+    "凡是需要留邮箱才能获取内容、或能抓到邮箱的，都建一个 Salesforce Campaign：表单、网络研讨会、活动、广告、资料下载。参与的人加进去，成为 Campaign Member。",
     "Campaign Influence 1.0 把功劳给最后接触的活动（末次接触）。Customizable Campaign Influence 增加了首次接触、平均分配和自定义模型。",
     "Opportunity 上的 Contact Role 把人和这笔订单连起来。没有它，活动的接触就碰不到订单。",
     "每个月做一次检查：没有关联活动的 Opportunity，以及 Lead Source 为空的 Lead。"
