@@ -25,7 +25,7 @@ Built from my own articles and 14+ years of working in digital marketing and ana
 3. **In real life**, from my own experience.
 4. **Try it live**, a short hands-on activity (most modules), and **Try it**, a checklist. Your ticks are saved in your browser.
 5. **Check yourself**, three questions with explanations.
-6. **Go deeper**, the full articles in English (in this course) and Chinese (on acceleratorsconsulting.com).
+6. **Go deeper**, the full articles in English, in this course.
 
 Use the EN / 中文 buttons to switch language. Your progress and language are remembered in your browser only. Nothing is sent anywhere.
 

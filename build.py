@@ -96,6 +96,7 @@ PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>B2B Marketing from Zero to Pipeline | A bilingual mini course</title>
 <meta name="description" content="Nine short, bilingual (English and Chinese) modules on how B2B marketing really works, built from Rachel Hong's own articles. Free.">
+<meta property="og:type" content="website"><meta property="og:title" content="B2B Marketing from Zero to Pipeline | A bilingual mini course"><meta property="og:description" content="Nine short, bilingual (English and Chinese) modules on how B2B marketing really works, with hands-on activities. Free.">__OG__
 __FONTS__
 <style>
 :root{--ease:cubic-bezier(.23,1,.32,1);--ink:#0f1a2e;--navy:#0f2245;--gold:#b8944a;--paper:#fbfaf7;--soft:#f3f0ea;--muted:#5f6b82;--line:rgba(15,34,69,.14);--ok:#15803d;--ok-bg:#e8f5ec;--bad:#c2410c;--bad-bg:#fdeee6}
@@ -193,7 +194,7 @@ const u = k => UI[lang][k], esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"
 function deeperHtml(m){
   return m.deeper.map(d => {
     let h = "";
-    if (lang === "zh" && d.zh) h += `<a href="${esc(d.zhUrl)}" target="_blank" rel="noopener"><span>${esc(d.t_zh)}</span><small>${u("zhL")}</small></a>`;
+    if (WEB && lang === "zh" && d.zh) h += `<a href="${esc(d.zhUrl)}" target="_blank" rel="noopener"><span>${esc(d.t_zh)}</span><small>${u("zhL")}</small></a>`;
     if (lang === "zh" && d.en && !d.zh) h += `<a href="read/${esc(d.en)}.html"><span>${esc(d.t_en)}</span><small>EN</small></a>`;
     if (lang === "zh" && d.en && d.zh) h += `<a href="read/${esc(d.en)}.html"><span>${esc(d.t_en)}</span><small>EN</small></a>`;
     if (lang === "en") { if (d.en) h += `<a href="read/${esc(d.en)}.html"><span>${esc(d.t_en)}</span><small>${u("enL")}</small></a>`; }
@@ -241,8 +242,8 @@ function render(){
   if(WEB && ST.gate){ const f=$("#gate"), ok=$("#gok"); if(f&&ok){ f.hidden=true; ok.hidden=false; } }
   const n = MODULES.filter(m=>ST.done[m.id]).length;
   $("#prog").textContent = `${n} / ${MODULES.length} ${u("progress")}`; $("#meter").style.width = (n/MODULES.length*100)+"%";
-  const SITE = "https://acceleratorsconsulting.com/", q = "?utm_source=course&utm_medium=referral&utm_campaign=b2b-course";
-  $("#foot").innerHTML = `<div class="more"><h2>${u("moreT")}</h2><p>${u("moreD")}</p><div class="morelinks"><a class="btn" href="${SITE}${lang==="zh"?"blog-zh.html":"blog-en.html"}${q}">${u("moreBlog")}</a><a class="btn" href="${SITE}${lang==="zh"?"resources-zh.html":"resources.html"}${q}">${u("moreRes")}</a><a class="btn alt" href="${SITE}${q}">${u("moreHome")}</a></div></div><p>${u("footer")}</p>`;
+  const SITE = "__SITE__", q = "?utm_source=course&utm_medium=referral&utm_campaign=b2b-course";
+  $("#foot").innerHTML = !WEB ? `<p>${u("footer")}</p>` : `<div class="more"><h2>${u("moreT")}</h2><p>${u("moreD")}</p><div class="morelinks"><a class="btn" href="${SITE}${lang==="zh"?"blog-zh.html":"blog-en.html"}${q}">${u("moreBlog")}</a><a class="btn" href="${SITE}${lang==="zh"?"resources-zh.html":"resources.html"}${q}">${u("moreRes")}</a><a class="btn alt" href="${SITE}${q}">${u("moreHome")}</a></div></div><p>${u("footer")}</p>`;
   Object.keys(TOOLS).forEach(toolRender);
   observe();
 }
@@ -418,7 +419,7 @@ def build():
                 d["t_en"] = arts[d["en"]]["title"]
                 module_of.setdefault(d["en"], m["id"])
             if d.get("zh"):
-                d["zhUrl"] = SITE + d["zh"]
+                d["zhUrl"] = (SITE + d["zh"]) if WEB else ""
         mods.append(m)
 
     if OUT.exists():
@@ -436,7 +437,7 @@ def build():
     gate_en = "downloads/b2b-attribution-cheatsheet-k7m3q9-en.pdf" if WEB else ""
     gate_zh = "downloads/b2b-attribution-cheatsheet-k7m3q9-zh.pdf" if WEB else ""
     static = ('<form name="b2b-course-checklist" netlify hidden><input type="text" name="name"><input type="email" name="email"><input type="text" name="language"><input type="text" name="pdf"><input type="text" name="consent"></form>' if WEB else "")
-    page = PAGE.replace("__STATICFORMS__", static).replace("__FONTS__", FONTS).replace("__UI__", json.dumps(UI, ensure_ascii=False)).replace("__MODULES__", json.dumps(mods, ensure_ascii=False)).replace("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False)).replace("__WEB__", "true" if WEB else "false")
+    page = PAGE.replace("__STATICFORMS__", static).replace("__FONTS__", FONTS).replace("__UI__", json.dumps(UI, ensure_ascii=False)).replace("__MODULES__", json.dumps(mods, ensure_ascii=False)).replace("__TOOLS__", json.dumps(TOOLS, ensure_ascii=False)).replace("__WEB__", "true" if WEB else "false").replace("__SITE__", SITE if WEB else "").replace("__OG__", "" if WEB else '<meta property="og:url" content="https://rachelhong-marketing.github.io/b2b-marketing-course/"><meta property="og:image" content="https://rachelhong-marketing.github.io/assets/rachel.jpeg"><meta name="twitter:card" content="summary">')
     page = page.replace("const UI =", f"const GATE_EN = {json.dumps(gate_en)}, GATE_ZH = {json.dumps(gate_zh)};\nconst UI =", 1)
     (OUT / "index.html").write_text(page, encoding="utf-8")
     if WEB:
